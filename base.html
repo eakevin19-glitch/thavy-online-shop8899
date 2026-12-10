@@ -1,0 +1,8 @@
+<!doctype html><html lang="km"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ store_name }} | Fashion & Beauty</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head>
+<body><header class="top"><a class="brand" href="/">THAVY<span>FASHION & BEAUTY</span></a><nav><a href="/">ហាងទំនិញ</a><a href="/?category=Clothing">ខោអាវ</a><a href="/?category=Skincare">ឡេលាបមុខ</a><a href="/admin">Admin</a><button class="cart-open" onclick="toggleCart()">កន្ត្រក <b id="cart-count">0</b></button></nav></header>
+{% with messages=get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flashwrap">{% for cat,msg in messages %}<div class="flash {{cat}}">{{msg}}</div>{% endfor %}</div>{% endif %}{% endwith %}
+<main>{% block content %}{% endblock %}</main>
+<footer><div class="brand">THAVY</div><p>Fashion & Beauty · Your Beauty, Your Style.</p><small>© {{ store_name }}. All rights reserved.</small></footer>
+<div id="cart-panel" class="cart-panel"><div class="cart-head"><b>កន្ត្រកទំនិញ</b><button onclick="toggleCart()">✕</button></div><div id="cart-items"></div><div class="cart-total">សរុប: <b id="cart-total">0.00</b> {{currency}}</div><button class="primary full" onclick="goCheckout()">បន្តទៅទូទាត់</button></div>
+<script src="{{url_for('static',filename='app.js')}}"></script></body></html>
